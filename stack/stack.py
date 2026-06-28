@@ -1,9 +1,13 @@
 class Stack:
-    def __init__(self):
+    def __init__(self, length):
         self.items = []
+        self.length = length
 
     def push(self, value):
-        self.items.append(value)
+        if len(self.items) >= self.length:
+            raise OverflowError("Stack overflow")
+        else:
+            self.items.append(value)
 
     def pop(self):
         if self.is_empty():
@@ -23,9 +27,11 @@ class Stack:
 
     def display(self):
         print(self.items)
+    
+        
 
 if __name__ == "__main__":
-    s = Stack()
+    s = Stack(2)
 
     s.push(10)
     s.push(20)
